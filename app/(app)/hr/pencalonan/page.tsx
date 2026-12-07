@@ -8,8 +8,11 @@ import {
   mandatoryScore,
   categoryFor,
   getEmployee,
+  devAreas,
   isCategoryDeterminable,
+  isQualifiedMatch,
   matchesFor,
+  partialMatchAllowed,
   proposalForVacancy,
   recommendationFor,
 } from "@/lib/queries";
@@ -45,7 +48,7 @@ async function PencalonanHr({
   const header = (
     <PageHeader
       title={`Susun usulan promosi: ${position.title}`}
-      subtitle="Periksa kandidat, tambahkan bila perlu, tulis keterangan, lalu kirim ke VP SDM."
+      subtitle="Periksa kandidat, tambahkan bila perlu, tulis keterangan, lalu kirim ke peninjau."
       back={
         <Link href="/hr/rekomendasi" className="hover:underline">
           ← Rekomendasi kandidat
@@ -73,7 +76,7 @@ async function PencalonanHr({
         {header}
         {banner}
         <Notice title={`Usulan ${proposal.id} sudah dikirim`} className="mb-6">
-          {proposal.candidates.length} kandidat dikirim ke VP SDM pada {fmtLong(proposal.submittedAt)}. Pencalonan baru untuk jabatan ini tidak dapat dibuat.{" "}
+          {proposal.candidates.length} kandidat dikirim ke VP SDM, SVP SDM, dan Direksi 1–3 pada {fmtLong(proposal.submittedAt)}. Pencalonan baru untuk jabatan ini tidak dapat dibuat.{" "}
           <Link href={`/hr/persetujuan/${proposal.id}`} className="font-semibold underline">
             Lihat status persetujuan
           </Link>
@@ -124,6 +127,8 @@ async function PencalonanHr({
         recommended: Boolean(rec),
         reqMet: met,
         reqTotal: total,
+        qualified: isQualifiedMatch(position.id, e.badge),
+        devAreas: devAreas(position),
       };
     });
   const nominated = store.nominations
@@ -144,6 +149,10 @@ async function PencalonanHr({
         pool={pool}
         initial={initial}
         initialNote={proposal?.hrNote ?? ""}
+        initialAlt={Object.fromEntries(
+          (proposal?.candidates ?? []).flatMap((c) => (c.alternative ? [[c.badge, c.alternative]] : [])),
+        )}
+        partialAllowed={partialMatchAllowed(position.id)}
       />
     </>
   );

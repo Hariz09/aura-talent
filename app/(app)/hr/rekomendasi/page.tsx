@@ -9,6 +9,7 @@ import {
   getEmployee,
   getPosition,
   isCategoryDeterminable,
+  partialMatchAllowed,
   proposalForVacancy,
   repositoryEmployees,
 } from "@/lib/queries";
@@ -30,6 +31,7 @@ async function RekomendasiPage({
   const proposal = proposalForVacancy(chosen.id);
   const locked = proposal && proposal.stage !== "draft" ? proposal.id : undefined;
 
+  const partialOk = partialMatchAllowed(chosen.id);
   const rows: RecRow[] = recs.flatMap((r) => {
     const e = getEmployee(r.badge);
     if (!e) return [];
@@ -50,6 +52,7 @@ async function RekomendasiPage({
         gap: r.gap,
         reqMet: met,
         reqTotal: total,
+        blocked: categoryFromScore(r.score) === "Partial Match" && !partialOk,
       },
     ];
   });
