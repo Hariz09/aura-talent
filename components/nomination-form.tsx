@@ -5,7 +5,7 @@ import { useActionState, useState, type FormEvent } from "react";
 import { submitNomination } from "@/lib/actions";
 import { MIN_JUSTIFICATION, type FormState } from "@/lib/form";
 import type { ReqItem } from "@/lib/queries";
-import { FormMessage, SubmitButton } from "./forms";
+import { ConfirmSubmitButton, FormMessage } from "./forms";
 import { Card, CardTitle, Pill, buttonClass, cn } from "./ui";
 
 export interface NominationPosition {
@@ -207,7 +207,15 @@ export function NominationForm({
           <Link href={backHref} className={buttonClass("secondary")}>
             Batal
           </Link>
-          <SubmitButton pendingText="Mengirim…">Kirim pencalonan</SubmitButton>
+          <ConfirmSubmitButton
+            pendingText="Mengirim…"
+            requireField="justification"
+            confirmTitle="Kirim pencalonan?"
+            confirmText="Pencalonan diteruskan ke HR dan tidak dapat ditarik kembali. Anda dapat memantau tahapnya di Status pencalonan."
+            confirmLabel="Ya, kirim pencalonan"
+          >
+            Kirim pencalonan
+          </ConfirmSubmitButton>
         </div>
       </div>
     </form>

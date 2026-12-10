@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState, type FormEvent } from "react";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ConfirmSubmitButton, FormMessage } from "@/components/forms";
 import { Notice, Pill, buttonClass } from "@/components/ui";
 import { submitReview } from "@/lib/actions";
 import type { FormState } from "@/lib/form";
@@ -105,7 +105,15 @@ export function ReviewForm({ proposalId, candidates }: { proposalId: string; can
             {filled} dari {candidates.length} catatan terisi
           </p>
         </div>
-        <SubmitButton pendingText="Mengirim…">Kirim catatan</SubmitButton>
+        <ConfirmSubmitButton
+          pendingText="Mengirim…"
+          ready={filled === candidates.length}
+          confirmTitle="Kirim catatan?"
+          confirmText="Catatan untuk seluruh kandidat akan dikirim dan tidak dapat diubah lagi. Usulan diteruskan ke Direktur Utama setelah kelima peninjau mengirim catatan."
+          confirmLabel="Ya, kirim catatan"
+        >
+          Kirim catatan
+        </ConfirmSubmitButton>
       </div>
 
       {compare ? <CompareModal candidates={candidates} onClose={() => setCompare(false)} /> : null}

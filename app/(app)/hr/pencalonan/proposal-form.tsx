@@ -10,7 +10,7 @@ import {
   MIN_JUSTIFICATION,
   type FormState,
 } from "@/lib/form";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ConfirmSubmitButton, FormMessage, SubmitButton } from "@/components/forms";
 import { Modal } from "@/components/modal";
 import { Card, CardTitle, Notice, Pill, Table, Th, buttonClass, cn, inputClass } from "@/components/ui";
 
@@ -89,6 +89,7 @@ export function ProposalForm({
   ];
   // Hanya pemeriksaan yang memblokir pengiriman; Match < 2 diperbolehkan lewat alternatif Partial Match yang dijustifikasi.
   const blocking = (label: string) => !label.startsWith("Kandidat Match memenuhi syarat");
+  const canSend = checks.every(([ok, label]) => ok || !blocking(label)) && altOk;
   const altProblem = altOk ? [] : [`Justifikasi alternatif Partial Match wajib diisi, minimal ${MIN_ALTERNATIVE_JUSTIFICATION} karakter`];
 
   const add = (b: string) => {
@@ -358,9 +359,17 @@ export function ProposalForm({
           </Link>
           {savedAt ? <span className="text-base text-muted">Draf tersimpan {savedAt}</span> : null}
         </div>
-        <SubmitButton name="mode" value="send" pendingText="Mengirim…">
+        <ConfirmSubmitButton
+          name="mode"
+          value="send"
+          pendingText="Mengirim…"
+          ready={canSend}
+          confirmTitle="Kirim usulan ke peninjau?"
+          confirmText={`Usulan dengan ${selected.length} kandidat dikirim bersamaan ke VP SDM, SVP SDM, dan Direksi 1–3 untuk ditinjau secara paralel. Setelah dikirim, kandidat tidak dapat diubah.`}
+          confirmLabel="Ya, kirim usulan"
+        >
           Kirim ke peninjau
-        </SubmitButton>
+        </ConfirmSubmitButton>
       </div>
 
       {dialog ? (

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState, type FormEvent } from "react";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ConfirmSubmitButton, FormMessage } from "@/components/forms";
 import { Notice, Pill, buttonClass, cn } from "@/components/ui";
 import { selectCandidate } from "@/lib/actions";
 import type { FormState } from "@/lib/form";
@@ -125,7 +125,15 @@ export function CandidatePicker({
           <p className={cn("text-[1.3rem] font-semibold", !picked && "text-muted")}>
             Kandidat terpilih: {picked?.name ?? "belum ada"}
           </p>
-          <SubmitButton pendingText="Menetapkan…">Tetapkan pilihan</SubmitButton>
+          <ConfirmSubmitButton
+            pendingText="Menetapkan…"
+            ready={Boolean(picked) && !held}
+            confirmTitle={`Tetapkan ${picked?.name ?? "kandidat"} sebagai calon?`}
+            confirmText="Calon ditetapkan dan usulan diteruskan ke PIHC untuk persetujuan akhir. Pilihan tidak dapat diubah setelah ditetapkan."
+            confirmLabel="Ya, tetapkan"
+          >
+            Tetapkan pilihan
+          </ConfirmSubmitButton>
         </div>
       </div>
 

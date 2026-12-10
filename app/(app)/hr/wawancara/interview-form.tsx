@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { scheduleInterview } from "@/lib/actions";
 import type { FormState } from "@/lib/form";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ConfirmSubmitButton, FormMessage } from "@/components/forms";
 import { Card, Label, Table, Th, Td, inputClass } from "@/components/ui";
 
 interface Slot {
@@ -150,7 +150,14 @@ export function InterviewForm({
           <Link href="/hr/persetujuan" className="font-semibold text-brand hover:underline">
             Kembali ke daftar usulan
           </Link>
-          <SubmitButton pendingText="Menyimpan…">Simpan &amp; kirim undangan</SubmitButton>
+          <ConfirmSubmitButton
+            pendingText="Menyimpan…"
+            confirmTitle="Simpan jadwal dan kirim undangan?"
+            confirmText="Jadwal disimpan dan undangan wawancara dikirim kepada kandidat dan pewawancara."
+            confirmLabel="Ya, kirim undangan"
+          >
+            Simpan &amp; kirim undangan
+          </ConfirmSubmitButton>
         </div>
       </div>
     </form>

@@ -3,7 +3,7 @@ import { PageFallback } from "@/components/page-fallback";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { ActionForm, SubmitButton } from "@/components/forms";
+import { ActionForm, ConfirmSubmitButton } from "@/components/forms";
 import { Card, CardTitle, Notice, PageHeader, buttonClass, DisabledButton } from "@/components/ui";
 import {
   designateCandidate,
@@ -305,7 +305,14 @@ async function UsulanDetail({ params }: { params: Promise<{ id: string }> }) {
             {p.held ? (
               <DisabledButton>Tetapkan calon &amp; lanjutkan</DisabledButton>
             ) : (
-              <SubmitButton pendingText="Menetapkan…">Tetapkan calon &amp; lanjutkan</SubmitButton>
+              <ConfirmSubmitButton
+                pendingText="Menetapkan…"
+                confirmTitle="Tetapkan calon dan lanjutkan?"
+                confirmText="Calon ditetapkan dan usulan diteruskan ke PIHC."
+                confirmLabel="Ya, tetapkan"
+              >
+                Tetapkan calon &amp; lanjutkan
+              </ConfirmSubmitButton>
             )}
           </div>
         </ActionForm>
@@ -364,12 +371,29 @@ async function UsulanDetail({ params }: { params: Promise<{ id: string }> }) {
             Kembali ke daftar usulan
           </Link>
           <div className="flex items-center gap-3">
-            <SubmitButton name="decision" value="reject" variant="secondary" pendingText="Menyimpan…">
+            <ConfirmSubmitButton
+              name="decision"
+              value="reject"
+              variant="secondary"
+              confirmTone="danger"
+              pendingText="Menyimpan…"
+              confirmTitle="Tolak calon ini?"
+              confirmText={`Usulan berstatus "Ditolak PIHC" dan tidak dapat diajukan ulang. Hasil hanya terlihat oleh HR dan Approver.`}
+              confirmLabel="Ya, tolak"
+            >
               Tolak
-            </SubmitButton>
-            <SubmitButton name="decision" value="approve" pendingText="Menyimpan…">
+            </ConfirmSubmitButton>
+            <ConfirmSubmitButton
+              name="decision"
+              value="approve"
+              pendingText="Menyimpan…"
+              ready={complete}
+              confirmTitle="Setujui calon ini?"
+              confirmText="Persetujuan akhir tidak dapat dibatalkan. Hasilnya dilihat oleh HR dan Approver."
+              confirmLabel="Ya, setujui"
+            >
               Setujui
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </div>
         </div>
       </ActionForm>

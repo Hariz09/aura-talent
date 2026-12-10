@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { PageFallback } from "@/components/page-fallback";
 import Link from "next/link";
-import { ActionForm, SubmitButton } from "@/components/forms";
+import { ActionForm, ConfirmSubmitButton } from "@/components/forms";
 import { MatchDetail } from "@/components/match-detail";
 import { MatchList, parseFilter } from "@/components/match-list";
 import { NominationForm } from "@/components/nomination-form";
@@ -259,12 +259,29 @@ async function PencalonanBawahan({
                         className={`${inputClass} mb-3 max-w-xl`}
                       />
                       <div className="flex gap-3">
-                        <SubmitButton name="decision" value="Diterima" pendingText="Menyimpan…">
+                        <ConfirmSubmitButton
+                          name="decision"
+                          value="Diterima"
+                          pendingText="Menyimpan…"
+                          confirmTitle="Terima pencalonan ini?"
+                          confirmText="Pencalonan diri bawahan diterima dan dapat diproses HR. Tanggapan tidak dapat diubah."
+                          confirmLabel="Ya, terima"
+                        >
                           Terima
-                        </SubmitButton>
-                        <SubmitButton name="decision" value="Ditolak" variant="secondary" pendingText="Menyimpan…">
+                        </ConfirmSubmitButton>
+                        <ConfirmSubmitButton
+                          name="decision"
+                          value="Ditolak"
+                          variant="secondary"
+                          confirmTone="danger"
+                          pendingText="Menyimpan…"
+                          requireField="note"
+                          confirmTitle="Tolak pencalonan ini?"
+                          confirmText="Pencalonan gugur dan tidak diteruskan. HR masih dapat mengajukan karyawan ini dari rekomendasi. Tanggapan tidak dapat diubah."
+                          confirmLabel="Ya, tolak"
+                        >
                           Tolak
-                        </SubmitButton>
+                        </ConfirmSubmitButton>
                       </div>
                     </ActionForm>
                   )}
